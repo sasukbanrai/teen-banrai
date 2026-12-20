@@ -166,6 +166,36 @@ svg.line,svg.barsvg{width:100%;height:auto;display:block;margin-top:6px}
 .vnote ol{padding-left:20px;font-size:13.5px;line-height:1.65}
 .vnote ol li::marker{color:var(--gold);font-weight:700}
 .vnote .warn{margin-top:10px;font-size:12.5px;background:#fbf3dc;border-radius:8px;padding:8px 10px;color:#5a4710}
+.quiz{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qhead h4{font-family:'Prompt';font-size:15px;color:var(--navy)}
+.qhead p{font-size:12.5px;color:var(--ink-soft)}
+.qsteps{display:flex;gap:6px}
+.qsteps span{font-size:12px;padding:5px 10px;border-radius:99px;background:#efe7d2;color:var(--ink-soft);font-weight:600}
+.qsteps span.on{background:var(--navy);color:#fff}.qsteps span.done{background:#d9efe1;color:#1e6b3e}
+.qbody{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qlist{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;counter-reset:q}
+.qlist li{counter-increment:q;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f1ead8}
+.qlist li::before{content:counter(q);flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 12px 'Prompt';display:grid;place-items:center;margin-top:1px}
+.qlist .qt{flex:1;font-size:13.5px;line-height:1.5}
+.qlist .qx{display:block;font-size:12px;margin-top:4px;color:var(--ink-soft)}
+.qlist .qx.ok{color:#1e6b3e}.qlist .qx.ng{color:var(--red)}
+.qbtn{display:flex;gap:6px;flex:none}
+.qbtn button{font:600 13px 'Sarabun';border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.qbtn button.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.qbtn button:disabled{cursor:default}
+.qbtn button.right{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.qbtn button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.qact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.qact .msg{font-size:13px;color:var(--ink-soft)}
+.qgo{font:700 14px 'Prompt';border:none;border-radius:10px;padding:10px 18px;background:var(--gold);color:var(--navy);cursor:pointer}
+.qgo.alt{background:#efe7d2}
+.qgo:disabled{opacity:.5;cursor:default}
+.qscore{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.qscore div{flex:1;min-width:140px;background:var(--cream-card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.qscore small{display:block;font-size:12px;color:var(--ink-soft)}
+.qscore b{font:800 26px 'Prompt';color:var(--navy)}
+.qscore .up b{color:#1e6b3e}
 .footer .org svg{width:34px;height:34px;color:var(--gold-2)}
 
 @media (max-width:1200px){
@@ -178,7 +208,7 @@ svg.line,svg.barsvg{width:100%;height:auto;display:block;margin-top:6px}
   body{padding:10px}
   .header{flex-direction:column;text-align:center;gap:12px}.asof{text-align:center}
   .kpis,.grid{grid-template-columns:1fr;grid-template-areas:none}.grid>*{grid-area:auto!important}
-  .tilemap{grid-template-columns:repeat(2,1fr)}.learn .lgrid{grid-template-columns:1fr}.footer{flex-direction:column;text-align:center}
+  .tilemap{grid-template-columns:repeat(2,1fr)}.learn .lgrid{grid-template-columns:1fr}.qlist{grid-template-columns:1fr}.qlist li{flex-wrap:wrap}.qlist .qt{flex:1 1 calc(100% - 34px)}.qbtn{margin-left:34px}.qbtn button{padding:7px 22px}.qscore div{min-width:0;padding:8px 10px}.qscore b{font-size:21px}.footer{flex-direction:column;text-align:center}
 }
 </style>
 </head>
@@ -287,6 +317,13 @@ svg.line,svg.barsvg{width:100%;height:auto;display:block;margin-top:6px}
           </ol>
           <div class="warn">ยาคุมไม่ป้องกันโรคติดต่อทางเพศสัมพันธ์ ใช้ถุงยางอนามัยด้วย และปรึกษาเภสัชกรหรือเจ้าหน้าที่ รพ.สต. ก่อนเริ่มใช้</div>
         </div>
+      </div>
+      <div class="quiz" id="quiz">
+        <div class="qhead">
+          <div><h4>แบบประเมินความรู้ ก่อน–หลังดูคลิป</h4><p>คำถามถูก/ผิด 10 ข้อ จากเนื้อหาในคลิป ทำก่อนดูคลิป 1 ครั้ง ดูคลิป แล้วทำอีกครั้งเพื่อเทียบคะแนน</p></div>
+          <div class="qsteps"><span id="qs1">1 ก่อนดูคลิป</span><span id="qs2">2 ดูคลิป</span><span id="qs3">3 หลังดูคลิป</span></div>
+        </div>
+        <div class="qbody" id="qbody"></div>
       </div>
     </div>
   </section>
@@ -569,6 +606,60 @@ $('fReset').onclick=()=>{S.year=LAST;S.tambon="ทั้งหมด";S.metric="
   $('fYear').value=S.year;$('fTambon').value=S.tambon;$('fMetric').value=S.metric;render();};
 load();
 
+
+/* ---------- แบบประเมินความรู้ก่อน–หลังดูคลิป ---------- */
+(function(){
+const Q=[
+ {t:"ควรเริ่มกินยาคุมเม็ดแรกในวันแรกที่ประจำเดือนมา",a:true,x:"เริ่มเม็ดแรกในวันแรกของประจำเดือน"},
+ {t:"ถ้าเริ่มกินยาคุมวันอื่นที่ไม่ใช่วันแรกของประจำเดือน ก็ป้องกันได้ทันทีโดยไม่ต้องใช้วิธีอื่นร่วม",a:false,x:"ถ้าเริ่มวันอื่น ให้ใช้ถุงยางอนามัยร่วมใน 7 วันแรก"},
+ {t:"ยาคุมควรกินวันละ 1 เม็ด ในเวลาเดียวกันทุกวัน",a:true,x:"กินวันละ 1 เม็ด เวลาเดิมทุกวัน"},
+ {t:"กินยาคุมไม่ตรงเวลาบ้างไม่เป็นไร ไม่มีผลต่อการป้องกันการตั้งครรภ์",a:false,x:"กินไม่ตรงเวลาเสี่ยงท้องได้"},
+ {t:"ยาคุมแผง 28 เม็ด เมื่อกินหมดแผงต้องหยุด 7 วันก่อนเริ่มแผงใหม่",a:false,x:"แผง 28 เม็ด หมดแผงแล้วเริ่มแผงใหม่ทันที กินต่อเนื่อง"},
+ {t:"ยาคุมแผง 21 เม็ด กินครบแผงแล้วพัก 7 วัน จึงเริ่มแผงใหม่",a:true,x:"แผง 21 เม็ด กินครบแล้วพัก 7 วัน แล้วเริ่มแผงใหม่"},
+ {t:"ลืมกินยาคุม 1 เม็ด ให้กินทันทีที่นึกได้ แม้วันนั้นจะต้องกิน 2 เม็ด",a:true,x:"ลืม 1 เม็ด กินทันทีที่นึกได้ วันนั้นอาจกิน 2 เม็ด"},
+ {t:"ลืมกินยาคุมตั้งแต่ 2 เม็ดขึ้นไป กินต่อตามปกติได้เลย ไม่ต้องป้องกันเพิ่ม",a:false,x:"ลืม 2 เม็ดขึ้นไป ใช้ถุงยางร่วม 7 วัน และปรึกษาเภสัชกร"},
+ {t:"ยาคุมกำเนิดช่วยป้องกันโรคติดต่อทางเพศสัมพันธ์ได้",a:false,x:"ยาคุมไม่ป้องกันโรค ต้องใช้ถุงยางอนามัยด้วย"},
+ {t:"ก่อนเริ่มกินยาคุม ควรปรึกษาเภสัชกรหรือเจ้าหน้าที่สาธารณสุข",a:true,x:"ปรึกษาเภสัชกรก่อนเริ่มใช้"}
+];
+const KEY="banrai_pill_quiz_v1";
+let st={step:1,pre:null,post:null,ans:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.step) st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const body=document.getElementById('qbody');
+const score=a=>Q.reduce((s,q,i)=>s+(a[i]===q.a?1:0),0);
+function steps(){[1,2,3].forEach(n=>{const el=document.getElementById('qs'+n);el.className=st.step===n?'on':(st.step>n||st.step===4?'done':'');});}
+function form(phase){
+  const done=Object.keys(st.ans).length;
+  body.innerHTML=`<ol class="qlist">${Q.map((q,i)=>`<li><div class="qt">${q.t}</div><div class="qbtn">
+    <button data-i="${i}" data-v="1" class="${st.ans[i]===true?'sel':''}">ถูก</button><button data-i="${i}" data-v="0" class="${st.ans[i]===false?'sel':''}">ผิด</button></div></li>`).join('')}</ol>
+    <div class="qact"><span class="msg">ตอบแล้ว ${done}/${Q.length} ข้อ${phase==='pre'?' · ยังไม่เฉลยจนกว่าจะทำหลังดูคลิป':''}</span>
+    <button class="qgo" id="qsend" ${done<Q.length?'disabled':''}>${phase==='pre'?'ส่งคำตอบ แล้วไปดูคลิป':'ส่งคำตอบ ดูผลเทียบ'}</button></div>`;
+  body.querySelectorAll('.qbtn button').forEach(b=>b.onclick=()=>{st.ans[b.dataset.i]=b.dataset.v==='1';save();form(phase);});
+  document.getElementById('qsend').onclick=()=>{
+    if(phase==='pre'){st.pre=score(st.ans);st.ans={};st.step=2;}
+    else{st.post=score(st.ans);st.postAns=st.ans;st.ans={};st.step=4;}
+    save();render();};
+}
+function watch(){
+  body.innerHTML=`<div class="qscore"><div><small>คะแนนก่อนดูคลิป</small><b>${st.pre}/${Q.length}</b></div></div>
+    <div class="qact" style="margin-top:0"><span class="msg">ดูคลิปด้านบนให้จบ (ภาษาไทยหรือภาษากะเหรี่ยงโปว์ก็ได้) แล้วกดปุ่มเพื่อทำแบบทดสอบหลังดูคลิป</span>
+    <button class="qgo" id="qnext">ดูคลิปแล้ว ทำแบบทดสอบหลังดู</button></div>`;
+  document.getElementById('qnext').onclick=()=>{st.step=3;save();render();};
+}
+function result(){
+  const a=st.postAns||{}, d=st.post-st.pre;
+  body.innerHTML=`<div class="qscore"><div><small>ก่อนดูคลิป</small><b>${st.pre}/${Q.length}</b></div>
+    <div class="${d>0?'up':''}"><small>หลังดูคลิป</small><b>${st.post}/${Q.length}</b></div>
+    <div><small>เปลี่ยนแปลง</small><b>${d>0?'+':''}${d} ข้อ</b></div></div>
+    <ol class="qlist">${Q.map((q,i)=>{const ok=a[i]===q.a;return `<li><div class="qt">${q.t}<span class="qx ${ok?'ok':'ng'}">${ok?'✓ ตอบถูก':'✗ ตอบผิด'} · เฉลย: ${q.a?'ถูก':'ผิด'} — ${q.x}</span></div><div class="qbtn">
+      <button disabled class="${a[i]===true?(ok?'right':'wrong'):''}">ถูก</button><button disabled class="${a[i]===false?(ok?'right':'wrong'):''}">ผิด</button></div></li>`;}).join('')}</ol>
+    <div class="qact"><span class="msg">${st.post===Q.length?'ตอบถูกครบทุกข้อ':'ทบทวนข้อที่ตอบผิดจากเฉลยด้านบน หรือดูคลิปอีกครั้ง'}</span>
+    <button class="qgo alt" id="qreset">เริ่มทำใหม่</button></div>`;
+  document.getElementById('qreset').onclick=()=>{st={step:1,pre:null,post:null,ans:{}};save();render();};
+}
+function render(){steps(); if(st.step===1) form('pre'); else if(st.step===2) watch(); else if(st.step===3) form('post'); else result();}
+render();
+})();
 </script>
 </body>
 </html>
