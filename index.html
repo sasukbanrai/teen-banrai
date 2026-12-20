@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สถานการณ์การคลอดในวัยรุ่น อำเภอบ้านไร่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#132250;--navy-2:#1b2f66;--navy-deep:#0d1838;
+  --gold:#d9a520;--gold-2:#e6b93a;--cream:#f7f2e6;--cream-card:#faf6ec;
+  --ink:#1a2a5a;--ink-soft:#5b6580;--green:#2e9e5b;--red:#c8483d;--grey:#c7cdd8;--line:#e7ddc4;
+  --m1:#f4e8c6;--m2:#e9cf88;--m3:#d3a23c;--m4:#b07d1c;
+  --shadow:0 6px 18px rgba(19,34,80,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;
+  background:linear-gradient(135deg,#e9eef7,#f3eee1);color:var(--ink);padding:18px;-webkit-font-smoothing:antialiased}
+.dash{max-width:1680px;margin:0 auto}
+h1,h2,h3,.num,.eyebrow{font-family:'Prompt','Noto Sans Thai',sans-serif}
+
+.header{position:relative;overflow:hidden;
+  background:radial-gradient(120% 180% at 100% 0%,rgba(217,165,32,.16),transparent 40%),linear-gradient(120deg,var(--navy-deep),var(--navy) 55%,var(--navy-2));
+  border-radius:20px;padding:22px 30px;color:#fff;display:flex;align-items:center;gap:22px;box-shadow:0 12px 30px rgba(13,24,56,.28)}
+.ribbon{position:absolute;right:-40px;top:-60px;width:340px;height:260px;transform:rotate(18deg);pointer-events:none}
+.ribbon span{position:absolute;right:0;height:22px;border-radius:20px;background:linear-gradient(90deg,transparent,var(--gold-2))}
+.ribbon span:nth-child(1){top:40px;width:300px;opacity:.9}
+.ribbon span:nth-child(2){top:74px;width:260px;height:12px;opacity:.55}
+.ribbon span:nth-child(3){top:98px;width:220px;height:8px;opacity:.35}
+.logo{flex:none;width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.logo svg{width:60px;height:60px}
+.titles{flex:1;min-width:0;z-index:1}
+.header h1{font-size:32px;font-weight:800;letter-spacing:.3px;line-height:1.15}
+.header .sub{margin-top:4px;color:#cdd6ee;font-size:14.5px}
+.asof{z-index:1;text-align:right;display:flex;align-items:center;gap:12px}
+.cal{width:46px;height:46px;border-radius:12px;border:2px solid var(--gold-2);display:grid;place-items:center;color:var(--gold-2)}
+.cal svg{width:26px;height:26px}
+.asof .lbl{font-size:13px;color:#cdd6ee}
+.asof .d{font-family:'Prompt';font-weight:700;font-size:19px;color:#fff}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}
+.kpi{background:var(--cream-card);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow);border:1px solid #efe7d2}
+.kpi.primary{background:linear-gradient(135deg,var(--navy),var(--navy-2));border:none;color:#fff}
+.kpi .ic{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fbe6b3,var(--gold));color:var(--navy)}
+.kpi.primary .ic{background:rgba(255,255,255,.1);color:var(--gold-2);box-shadow:inset 0 0 0 2px rgba(230,185,58,.5)}
+.kpi .ic svg{width:34px;height:34px}
+.kpi .body{min-width:0}
+.kpi .label{font-size:13.5px;font-weight:600;color:var(--ink)}
+.kpi.primary .label{color:#fff}
+.kpi .hint{font-size:11px;color:var(--ink-soft);line-height:1.25}
+.kpi.primary .hint{color:#b9c4e4}
+.kpi .num{font-size:33px;font-weight:800;line-height:1.05;margin-top:2px}
+.kpi .num small{font-size:15px;font-weight:600;color:var(--ink-soft);margin-left:4px}
+.kpi.primary .num small{color:#b9c4e4}
+.delta{margin-top:3px;font-size:12px;font-weight:600;color:var(--ink-soft);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.kpi.primary .delta{color:#b9c4e4}
+.delta b{color:var(--green);font-family:'Prompt';font-weight:700;display:inline-flex;align-items:center;gap:2px}
+.delta b.dn{color:var(--green)} .delta b.up{color:var(--red)}
+
+.grid{display:grid;gap:16px;
+  grid-template-columns:206px minmax(0,1.08fr) minmax(0,1.02fr) minmax(0,.92fr);
+  grid-template-areas:"side trend map age" "side serv map status" "side serv tgt risk";align-items:stretch}
+.card{background:var(--cream-card);border-radius:16px;box-shadow:var(--shadow);border:1px solid #efe7d2;padding:16px 18px}
+.card h3{font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:9px;line-height:1.2}
+.card h3 .ci{width:26px;height:26px;flex:none;color:var(--gold);display:grid;place-items:center}
+.card h3 .ci svg{width:24px;height:24px}
+.card h3 small{display:block;font-family:'Sarabun';font-weight:500;font-size:11.5px;color:var(--ink-soft)}
+
+.side{grid-area:side;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border:none}
+.side h3{color:#fff;margin-bottom:14px}
+.side h3 .ci{color:var(--gold-2)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;color:#c3cbe6;margin-bottom:5px;font-weight:600}
+.field select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-family:'Sarabun';font-size:14px;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23e6b93a' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+.field select option{color:#111}
+.reset{margin-top:8px;width:100%;padding:11px;border:none;border-radius:10px;cursor:pointer;background:linear-gradient(90deg,var(--gold),var(--gold-2));color:var(--navy);font-family:'Prompt';font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.reset:hover{filter:brightness(1.05)}
+.srcbox{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.src{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.4;color:#dfe5f5}
+.src i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px;background:#5fd38d;box-shadow:0 0 0 3px rgba(95,211,141,.2)}
+.src.off i{background:#f0a35e;box-shadow:0 0 0 3px rgba(240,163,94,.2)}
+.reload{padding:8px;border-radius:9px;border:1px solid rgba(230,185,58,.6);background:transparent;color:var(--gold-2);font-family:'Prompt';font-weight:600;font-size:12.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.reload:hover{background:rgba(230,185,58,.1)}
+.sheetlink{font-size:12px;color:#c3cbe6;text-align:center;text-decoration:underline}
+.side .note{margin-top:14px;font-size:11px;color:#aeb8dd;line-height:1.5;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+
+.trend{grid-area:trend}.serv{grid-area:serv}.map{grid-area:map}.tgt{grid-area:tgt}.age{grid-area:age}.status{grid-area:status}.risk{grid-area:risk}
+svg.line,svg.barsvg{width:100%;height:auto;display:block;margin-top:6px}
+
+/* tile map */
+.tilemap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tile{border-radius:11px;padding:9px 8px;text-align:center;border:1px solid rgba(0,0,0,.06);min-height:62px;display:flex;flex-direction:column;justify-content:center}
+.tile .tn{font-size:11px;font-weight:600;color:#3a2c08;line-height:1.15}
+.tile .tv{font-family:'Prompt';font-weight:800;font-size:16px;color:#2a2006;margin-top:2px}
+.tile.z0{grid-column:span 2}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:12px;color:var(--ink)}
+.legend .lg{display:flex;align-items:center;gap:6px}
+.legend .sw{width:16px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
+.mapnote{font-size:10.5px;color:var(--ink-soft);margin-top:6px}
+
+/* 5yr bars */
+.yrbars{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;height:120px;margin-top:12px}
+.yrcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1}
+.yrcol .yv{font-family:'Prompt';font-weight:700;font-size:14px;margin-bottom:3px;color:var(--navy)}
+.yrcol .yb{width:70%;max-width:38px;border-radius:7px 7px 0 0;background:var(--navy)}
+.yrcol.cur .yb{background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.yrcol.cur .yv{color:#c99418}
+.yrcol .yl{font-size:11.5px;color:var(--ink-soft);margin-top:5px}
+.tgtfoot{margin-top:8px;font-size:12px;color:var(--ink-soft);text-align:center}
+.tgtfoot b{font-family:'Prompt';color:var(--navy)}
+
+/* donut */
+.donut-row{display:flex;align-items:center;gap:16px;margin-top:8px}
+.donut{flex:none;width:130px;height:130px;position:relative}
+.donut .mid{position:absolute;inset:0;display:grid;place-items:center;font-family:'Prompt';font-weight:800;font-size:15px;color:var(--navy);text-align:center;line-height:1.05}
+.donut .mid small{display:block;font-family:'Sarabun';font-weight:500;font-size:10px;color:var(--ink-soft)}
+.leg{flex:1;display:flex;flex-direction:column;gap:8px}
+.leg .li{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.leg .dot{width:11px;height:11px;border-radius:3px;flex:none}
+.leg .li .nm{flex:1;color:var(--ink)}
+.leg .li b{font-family:'Prompt';color:var(--navy)}
+.leg .li .pc{color:var(--ink-soft);font-size:11.5px;margin-left:4px}
+
+/* ranking lists */
+.rank ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.rank li{display:flex;align-items:center;gap:10px}
+.rank .rk{flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--navy);font-family:'Prompt';font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.rank .rb{flex:1}
+.rank .rt{font-size:13px;color:var(--ink);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.rank .rt span:last-child{font-family:'Prompt';color:var(--ink-soft);font-weight:600;font-size:12px;white-space:nowrap}
+.rank .track{height:7px;border-radius:7px;background:#eadfc4;margin-top:4px;overflow:hidden}
+.rank li.sel .rt span:first-child{color:#b07d1c}
+.rank li.sel .rk{background:var(--navy);color:var(--gold-2)}
+.tile{cursor:pointer;transition:opacity .2s,transform .15s}.tile:hover{transform:translateY(-2px)}
+.tile.on{box-shadow:0 0 0 3px var(--navy);}
+.rank .track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:7px}
+
+.footer{margin-top:16px;border-radius:16px;color:#fff;padding:14px 26px;background:linear-gradient(120deg,var(--navy-deep),var(--navy) 60%,var(--navy-2));display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 20px rgba(13,24,56,.22)}
+.footer .msg{font-family:'Prompt';font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.footer .msg svg{color:var(--gold-2);width:22px;height:22px;flex:none}
+.footer .org{display:flex;align-items:center;gap:12px;font-family:'Prompt';font-weight:700;font-size:16px;white-space:nowrap}
+.footer .org svg{width:34px;height:34px;color:var(--gold-2)}
+
+@media (max-width:1200px){
+  .grid{grid-template-columns:1fr 1fr;grid-template-areas:"side side" "trend trend" "serv serv" "map map" "tgt tgt" "age status" "risk risk"}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  body{padding:10px}
+  .header{flex-direction:column;text-align:center;gap:12px}.asof{text-align:center}
+  .kpis,.grid{grid-template-columns:1fr;grid-template-areas:none}.grid>*{grid-area:auto!important}
+  .tilemap{grid-template-columns:repeat(2,1fr)}.footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="dash">
+
+  <header class="header">
+    <div class="ribbon"><span></span><span></span><span></span></div>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#0e6b3d"/>
+        <path d="M32 14c-6 0-9 4-9 9 0 3 2 6 5 8-4 2-7 6-7 11 0 1 1 2 2 2h18c1 0 2-1 2-2 0-5-3-9-7-11 3-2 5-5 5-8 0-5-3-9-9-9z" fill="#fff"/>
+        <path d="M32 20v20M25 30h14" stroke="#0e6b3d" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="titles">
+      <h1>สถานการณ์การคลอดในวัยรุ่น อำเภอบ้านไร่</h1>
+      <div class="sub">อัตราการคลอดมีชีพในหญิงอายุ 15–19 ปี · ปีงบประมาณ <span id="subYears">2565–2570</span> · จ.อุทัยธานี</div>
+    </div>
+    <div class="asof">
+      <div class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></div>
+      <div><div class="lbl">ข้อมูล ณ</div><div class="d" id="asofD">ธ.ค. 2569</div></div>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <aside class="card side">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18l-7 8v6l-4 2v-8z" stroke-linejoin="round"/></svg></span>ตัวกรองข้อมูล</h3>
+      <div class="field"><label for="fYear">ปีงบประมาณ</label><select id="fYear"></select></div>
+      <div class="field"><label for="fTambon">ตำบล</label><select id="fTambon"></select></div>
+      <div class="field"><label for="fMetric">ตัวชี้วัด</label><select id="fMetric"><option value="rate">อัตราต่อพัน</option><option value="count">จำนวนคลอดมีชีพ</option></select></div>
+      <button class="reset" id="fReset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4v6h6M20 20v-6h-6" stroke-linecap="round"/><path d="M20 9a8 8 0 0 0-14-3M4 15a8 8 0 0 0 14 3" stroke-linecap="round"/></svg>รีเซ็ตตัวกรอง</button>
+      <div class="note" id="sideNote"></div>
+      <div class="srcbox">
+        <div class="src ok" id="srcStatus"><i></i><span>กำลังโหลด…</span></div>
+        <button class="reload" id="fReload"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" stroke-linecap="round" stroke-linejoin="round"/></svg>โหลดข้อมูลล่าสุด</button>
+        <a class="sheetlink" id="sheetLink" target="_blank" rel="noopener">เปิดรายงานต้นทางใน HDC ↗</a>
+      </div>
+    </aside>
+
+    <div class="card trend">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><span id="trendT">แนวโน้มอัตราการคลอดวัยรุ่น</span><small id="trendSub"></small></span></h3>
+      <div id="lineChart"></div>
+    </div>
+
+    <div class="card serv">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V9M12 20V4M19 20v-8" stroke-linecap="round"/></svg></span>
+        <span>จำนวนคลอดมีชีพรายเดือน<small id="monthSub"></small></span></h3>
+      <div id="monthChart"></div>
+    </div>
+
+    <div class="card map">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" stroke-linejoin="round"/><path d="M9 4v14M15 6v14"/></svg></span>
+        <span><span id="mapT"></span><small id="mapSub"></small></span></h3>
+      <div class="tilemap" id="tilemap"></div>
+      <div class="legend" id="legend"></div>
+      <div class="mapnote">* จัดเรียงเป็นแผนภาพเชิงสัญลักษณ์ (tile map) ไม่ใช่ขอบเขตทางภูมิศาสตร์จริง</div>
+    </div>
+
+    <div class="card tgt">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V4M12 20V9M19 20v-6" stroke-linecap="round"/></svg></span>
+        <span>เปรียบเทียบจำนวนคลอดมีชีพรายปีงบ<small id="yrSub"></small></span></h3>
+      <div class="yrbars" id="yrBars"></div>
+      <div class="tgtfoot">สะสม <span id="nYrs">6</span> ปี <b id="sum5">188</b> ราย · เฉลี่ย <b id="avg5">18.62</b> ต่อพัน</div>
+    </div>
+
+    <div class="card age">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12V3M12 12l7 4" stroke-linecap="round"/></svg></span><span id="ageT"></span></h3>
+      <div class="donut-row"><div class="donut" id="bucketDonut"></div><div class="leg" id="bucketLeg"></div></div>
+    </div>
+
+    <div class="card status rank">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke-linecap="round"/></svg></span><span id="topT"></span></h3>
+      <ul id="top2569"></ul>
+    </div>
+
+    <div class="card risk rank">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3" stroke-linecap="round"/></svg></span><span id="top5T"></span></h3>
+      <ul id="top5yr"></ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ใช้ข้อมูลนำการตัดสินใจ · ขับเคลื่อนงานเชิงรุก · ลดการคลอดในวัยรุ่น · สร้างอนาคตที่ดีกว่าให้เยาวชนบ้านไร่</div>
+    <div class="org"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 19c0-2.4 1-4 3-4.6" stroke-linecap="round"/></svg>สำนักงานสาธารณสุขอำเภอบ้านไร่</div>
+  </footer>
+</div>
+
+<script>
+/* ===== ข้อมูลจริงจากไฟล์ Excel (ชีต "ข้อมูลดิบ") — รายตำบล รายปีงบ รายเดือน ===== */
+/* ===== ดึงข้อมูลจาก HDC โดยตรง (MoPH Open Data) =====
+   รายงาน HDC: การเฝ้าระวังอัตราการคลอดมีชีพในหญิงอายุ 15-19 ปี (ตาราง s_labor1519)
+   เว็บดึงข้อมูลปีงบ 2569 ถึงปีงบปัจจุบันจาก HDC ทุกครั้งที่เปิดหรือกด "โหลดข้อมูลล่าสุด"
+   ปีงบ 2565–2568 ปิดปีแล้ว ใช้ข้อมูลที่ฝังไว้ (ตรงกับ HDC; ปี 2565 HDC รวม ต.บ้านไร่ไว้กับ ต.คอกควาย จึงใช้ไฟล์เดิมที่แยกตำบลไว้)
+   ถ้าเชื่อม HDC ไม่ได้ จะใช้ข้อมูลสำรองที่ฝังไว้ในไฟล์นี้แทน */
+const HDC_API="https://opendata.moph.go.th/api/report_data";
+const HDC_TABLE="s_labor1519", HDC_PROV="61", HDC_AMP="6106", LIVE_FROM=2569;
+const HDC_URL="https://hdc.moph.go.th/uti/public/standard-report-detail/1336d766d29c4a739ed33ff9f4e79d83?subcatalogId=cf7d9da207c0f9a7ee6c4fe3f09f67dd";
+const TB_CODE={"610601":"บ้านไร่","610602":"ทัพหลวง","610603":"ห้วยแห้ง","610604":"คอกควาย","610605":"วังหิน","610606":"เมืองการุ้ง","610607":"แก่นมะกรูด","610609":"หนองจอก","610610":"หูช้าง","610611":"บ้านบึง","610612":"บ้านใหม่คลองเคียน","610613":"หนองบ่มกล้วย","610614":"เจ้าวัด"};
+const HDC_MONTH_ORDER=[10,11,12,1,2,3,4,5,6,7,8,9];
+const curFY=()=>{const d=new Date();return d.getFullYear()+543+(d.getMonth()>=9?1:0);};
+const thDate=s=>{if(!s||s.length<8)return '';const m=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  return `${Number(s.slice(6,8))} ${m[Number(s.slice(4,6))-1]} ${Number(s.slice(0,4))+543}`;};
+async function fetchYear(y){
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),12000);
+  const res=await fetch(HDC_API,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal:ctl.signal,
+    body:JSON.stringify({tableName:HDC_TABLE,year:String(y),province:HDC_PROV,type:'json'})});
+  clearTimeout(tm);
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const j=await res.json(); const rows=(j.data||j||[]).filter(r=>String(r.areacode||'').startsWith(HDC_AMP));
+  const d={}; let date='';
+  Object.values(TB_CODE).forEach(t=>d[t]={B:0,A:0,m:new Array(12).fill(0)});
+  rows.forEach(r=>{const t=TB_CODE[String(r.areacode).slice(0,6)]; if(!t) return;
+    const o=d[t]; o.B+=Number(r.target)||0; HDC_MONTH_ORDER.forEach((mo,i)=>{const v=Number(r['result'+mo])||0;o.m[i]+=v;o.A+=v;});
+    if(r.date_com&&r.date_com>date) date=r.date_com;});
+  const totB=Object.values(d).reduce((s,o)=>s+o.B,0);
+  return totB>0?{d,date}:null;
+}
+
+/* ข้อมูลสำรอง: ปีงบ 2565–2568 จาก Excel เดิม (export HDC 22 ก.ค. 2569), ปีงบ 2569–2570 จาก HDC s_labor1519 ประมวลผล 20 ธ.ค. 2569 */
+const FALLBACK={"order":["บ้านไร่","ทัพหลวง","ห้วยแห้ง","คอกควาย","วังหิน","เมืองการุ้ง","แก่นมะกรูด","หนองจอก","หูช้าง","บ้านบึง","บ้านใหม่คลองเคียน","หนองบ่มกล้วย","เจ้าวัด"],"d":{"บ้านไร่":{"2565":{"B":268,"A":6,"m":[1,1,1,1,1,0,0,0,0,0,1,0]},"2566":{"B":256,"A":2,"m":[0,0,0,0,0,0,1,0,0,1,0,0]},"2567":{"B":259,"A":11,"m":[0,0,0,1,2,0,1,2,1,1,3,0]},"2568":{"B":262,"A":4,"m":[0,0,1,0,0,0,1,1,0,0,1,0]},"2569":{"B":262,"A":3,"m":[0,1,0,0,1,1,0,0,0,0,0,0]},"2570":{"B":259,"A":3,"m":[2,0,1,0,0,0,0,0,0,0,0,0]}},"ทัพหลวง":{"2565":{"B":210,"A":4,"m":[0,1,0,2,1,0,0,0,0,0,0,0]},"2566":{"B":202,"A":8,"m":[1,0,0,3,1,0,0,1,0,0,1,1]},"2567":{"B":211,"A":4,"m":[1,0,0,0,0,1,2,0,0,0,0,0]},"2568":{"B":219,"A":5,"m":[0,0,0,1,0,1,0,1,0,0,2,0]},"2569":{"B":208,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]},"2570":{"B":208,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]}},"ห้วยแห้ง":{"2565":{"B":144,"A":3,"m":[0,1,0,0,0,0,0,2,0,0,0,0]},"2566":{"B":143,"A":1,"m":[0,0,1,0,0,0,0,0,0,0,0,0]},"2567":{"B":137,"A":1,"m":[0,0,0,1,0,0,0,0,0,0,0,0]},"2568":{"B":131,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]},"2569":{"B":109,"A":1,"m":[0,0,0,1,0,0,0,0,0,0,0,0]},"2570":{"B":97,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]}},"คอกควาย":{"2565":{"B":245,"A":2,"m":[0,0,0,0,0,1,0,0,0,0,1,0]},"2566":{"B":273,"A":3,"m":[0,0,0,0,0,2,0,0,1,0,0,0]},"2567":{"B":263,"A":9,"m":[2,2,1,0,1,0,1,0,0,0,2,0]},"2568":{"B":264,"A":2,"m":[0,0,0,1,0,0,0,0,1,0,0,0]},"2569":{"B":236,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]},"2570":{"B":240,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]}},"วังหิน":{"2565":{"B":84,"A":2,"m":[1,0,0,0,0,0,1,0,0,0,0,0]},"2566":{"B":89,"A":1,"m":[0,0,0,1,0,0,0,0,0,0,0,0]},"2567":{"B":96,"A":2,"m":[0,1,0,0,0,0,0,0,0,0,1,0]},"2568":{"B":91,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]},"2569":{"B":42,"A":1,"m":[1,0,0,0,0,0,0,0,0,0,0,0]},"2570":{"B":53,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]}},"เมืองการุ้ง":{"2565":{"B":183,"A":4,"m":[1,1,0,0,1,1,0,0,0,0,0,0]},"2566":{"B":196,"A":4,"m":[0,1,0,0,1,0,0,0,1,0,1,0]},"2567":{"B":189,"A":6,"m":[0,0,1,1,1,0,2,0,0,0,1,0]},"2568":{"B":174,"A":2,"m":[0,1,0,0,0,0,1,0,0,0,0,0]},"2569":{"B":183,"A":3,"m":[1,0,1,0,0,0,0,0,1,0,0,0]},"2570":{"B":186,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]}},"แก่นมะกรูด":{"2565":{"B":88,"A":5,"m":[1,0,0,1,1,1,0,1,0,0,0,0]},"2566":{"B":81,"A":5,"m":[2,0,1,1,0,0,0,0,0,0,0,1]},"2567":{"B":85,"A":2,"m":[0,1,0,0,0,0,0,0,0,0,1,0]},"2568":{"B":100,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]},"2569":{"B":105,"A":3,"m":[1,0,1,0,0,0,0,0,1,0,0,0]},"2570":{"B":98,"A":2,"m":[0,2,0,0,0,0,0,0,0,0,0,0]}},"หนองจอก":{"2565":{"B":155,"A":3,"m":[0,1,0,0,0,1,0,0,0,0,0,1]},"2566":{"B":162,"A":5,"m":[0,1,0,0,0,1,1,0,0,1,1,0]},"2567":{"B":157,"A":6,"m":[0,2,0,1,1,0,0,1,1,0,0,0]},"2568":{"B":144,"A":3,"m":[0,1,0,0,0,1,0,1,0,0,0,0]},"2569":{"B":131,"A":1,"m":[0,0,0,0,0,0,1,0,0,0,0,0]},"2570":{"B":129,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]}},"หูช้าง":{"2565":{"B":198,"A":4,"m":[0,0,0,0,0,1,2,0,0,0,0,1]},"2566":{"B":214,"A":5,"m":[0,0,2,1,0,1,0,1,0,0,0,0]},"2567":{"B":218,"A":6,"m":[1,0,0,2,0,0,0,0,1,1,1,0]},"2568":{"B":223,"A":5,"m":[1,2,1,0,0,0,0,0,0,0,0,1]},"2569":{"B":215,"A":4,"m":[0,0,1,0,1,0,0,2,0,0,0,0]},"2570":{"B":213,"A":1,"m":[1,0,0,0,0,0,0,0,0,0,0,0]}},"บ้านบึง":{"2565":{"B":108,"A":2,"m":[1,0,1,0,0,0,0,0,0,0,0,0]},"2566":{"B":111,"A":1,"m":[0,0,0,0,0,0,0,0,0,0,1,0]},"2567":{"B":119,"A":1,"m":[0,0,0,0,0,1,0,0,0,0,0,0]},"2568":{"B":118,"A":5,"m":[0,0,1,1,0,2,1,0,0,0,0,0]},"2569":{"B":107,"A":1,"m":[0,0,1,0,0,0,0,0,0,0,0,0]},"2570":{"B":102,"A":1,"m":[1,0,0,0,0,0,0,0,0,0,0,0]}},"บ้านใหม่คลองเคียน":{"2565":{"B":103,"A":3,"m":[0,0,0,0,0,1,1,0,1,0,0,0]},"2566":{"B":88,"A":4,"m":[0,2,0,0,0,0,0,1,0,0,0,1]},"2567":{"B":83,"A":2,"m":[0,1,0,0,0,0,0,0,0,0,0,1]},"2568":{"B":86,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]},"2569":{"B":98,"A":1,"m":[0,0,0,1,0,0,0,0,0,0,0,0]},"2570":{"B":96,"A":1,"m":[1,0,0,0,0,0,0,0,0,0,0,0]}},"หนองบ่มกล้วย":{"2565":{"B":106,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]},"2566":{"B":115,"A":1,"m":[1,0,0,0,0,0,0,0,0,0,0,0]},"2567":{"B":124,"A":3,"m":[0,0,2,0,0,0,0,0,0,1,0,0]},"2568":{"B":112,"A":3,"m":[0,0,0,0,0,1,0,1,0,0,0,1]},"2569":{"B":82,"A":1,"m":[0,0,0,1,0,0,0,0,0,0,0,0]},"2570":{"B":102,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]}},"เจ้าวัด":{"2565":{"B":99,"A":2,"m":[0,1,0,1,0,0,0,0,0,0,0,0]},"2566":{"B":101,"A":2,"m":[0,0,1,0,0,0,0,1,0,0,0,0]},"2567":{"B":109,"A":2,"m":[1,0,0,0,0,0,0,0,0,0,0,1]},"2568":{"B":107,"A":1,"m":[0,0,1,0,0,0,0,0,0,0,0,0]},"2569":{"B":96,"A":2,"m":[0,0,0,1,0,0,0,0,0,0,1,0]},"2570":{"B":90,"A":0,"m":[0,0,0,0,0,0,0,0,0,0,0,0]}}}};
+const MONTHS=["ต.ค.","พ.ย.","ธ.ค.","ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย."];
+let RAW,TB,YEARS,PARTIAL,LAST,AVAIL;
+const S={year:null,tambon:"ทั้งหมด",metric:"rate"};
+
+function setData(raw){
+  RAW=raw; TB=raw.order;
+  YEARS=[...new Set(TB.flatMap(t=>Object.keys(raw.d[t])))].sort();
+  TB=TB.filter(t=>YEARS.every(y=>raw.d[t][y]));
+  LAST=YEARS[YEARS.length-1];
+  const tot=new Array(12).fill(0); TB.forEach(t=>raw.d[t][LAST].m.forEach((v,i)=>tot[i]+=v));
+  let k=11; while(k>0&&tot[k]===0) k--; AVAIL=k+1;
+  PARTIAL=AVAIL<12?{[LAST]:AVAIL}:{};
+  if(!S.year||!YEARS.includes(S.year)) S.year=LAST;
+}
+const lastMonthTxt=()=>MONTHS[AVAIL-1]+" "+(AVAIL>=4?LAST:LAST-1);
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('th-TH');
+const short=y=>String(y).slice(2);
+function agg(t,y){
+  const list=t==="ทั้งหมด"?TB:[t];
+  let A=0,B=0,m=new Array(12).fill(0);
+  list.forEach(n=>{const r=RAW.d[n][y];A+=r.A;B+=r.B;r.m.forEach((v,i)=>m[i]+=v);});
+  return {A,B,m,rate:B?A/B*1000:0};
+}
+function agg5(t){let A=0,B=0;YEARS.forEach(y=>{const r=agg(t,y);A+=r.A;B+=r.B;});return {A,B,rate:B?A/B*1000:0};}
+const isRate=()=>S.metric==="rate";
+const scopeTxt=()=>S.tambon==="ทั้งหมด"?"ทั้งอำเภอ":"ต.".concat(S.tambon);
+const yrRange=y=>PARTIAL[y]?`ต.ค. ${short(y-1)} – ${MONTHS[AVAIL-1]} ${short(AVAIL>=4?y:y-1)}`:`ต.ค. ${short(y-1)} – ก.ย. ${short(y)}`;
+
+/* ---------- icons ---------- */
+const IC={
+  preg:'<path d="M13 4a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 0 1 4.4 0z" fill="currentColor"/><path d="M10 8c-2 0-3 1.4-3 3.6 0 2 .8 3.4 2 4v3.4c0 .6.4 1 1 1s1-.4 1-1V16c2.4-.2 4-2 4-4.6C16 9 14.4 8 12.6 8H10z" fill="currentColor"/>',
+  baby:'<circle cx="12" cy="7" r="3" fill="currentColor"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10.5" cy="7" r=".7" fill="#fff"/><circle cx="13.5" cy="7" r=".7" fill="#fff"/>',
+  group:'<circle cx="12" cy="7" r="2.6" fill="currentColor"/><circle cx="5.5" cy="9" r="2.2" fill="currentColor"/><circle cx="18.5" cy="9" r="2.2" fill="currentColor"/><path d="M7 20c0-2.8 2.2-5 5-5s5 2.2 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  sum:'<path d="M6 5h11l-6 7 6 7H6l5-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+};
+const arrow=d=>d==="down"?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                        :'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- KPIs ---------- */
+function renderKpis(){
+  const y=S.year, cur=agg(S.tambon,y), yi=YEARS.indexOf(y), prev=yi>0?agg(S.tambon,YEARS[yi-1]):null, t5=agg5(S.tambon);
+  const delta=(a,b)=>{ if(!prev) return null; if(b===0) return a===0?{dir:"down",txt:"0%"}:{dir:"up",txt:"ใหม่"};
+    const p=(a-b)/b*100; return {dir:p<=0?"down":"up",txt:Math.abs(p).toFixed(1)+"%"}; };
+  const dR=delta(cur.rate,prev?prev.rate:0), dA=delta(cur.A,prev?prev.A:0);
+  const K=[
+    {label:"อัตราการคลอดวัยรุ่น 15–19 ปี",hint:`(ปีงบ ${y} · ${scopeTxt()} · ต่อพันประชากรหญิง)`,value:cur.rate.toFixed(2),primary:true,icon:"preg",
+     d:dR,dText:prev?`เทียบปี ${YEARS[yi-1]} (${prev.rate.toFixed(2)})`:"ปีแรกของชุดข้อมูล"},
+    {label:"จำนวนคลอดมีชีพ",hint:PARTIAL[y]?`(สะสม ${yrRange(y)})`:`(ทั้งปีงบ ${y})`,value:fmt(cur.A),unit:"ราย",icon:"baby",
+     d:dA,dText:prev?`เทียบทั้งปี ${YEARS[yi-1]} (${prev.A} ราย)`:"ปีแรกของชุดข้อมูล"},
+    {label:"ประชากรหญิง 15–19 ปี",hint:`(ฐานคำนวณ ปีงบ ${y})`,value:fmt(cur.B),unit:"คน",icon:"group",
+     sub:S.tambon==="ทั้งหมด"?"13 ตำบล อำเภอบ้านไร่":"ตำบล"+S.tambon},
+    {label:`สะสม ${YEARS.length} ปีงบ (${YEARS[0]}–${LAST})`,hint:`(อัตราเฉลี่ย ${t5.rate.toFixed(2)} ต่อพัน)`,value:fmt(t5.A),unit:"ราย",icon:"sum",
+     sub:`จากประชากรสะสม ${fmt(t5.B)} คน`},
+  ];
+  $('kpis').innerHTML=K.map(k=>`
+  <div class="kpi ${k.primary?'primary':''}">
+    <div class="ic"><svg viewBox="0 0 24 24">${IC[k.icon]}</svg></div>
+    <div class="body">
+      <div class="label">${k.label}</div><div class="hint">${k.hint}</div>
+      <div class="num">${k.value}${k.unit?`<small>${k.unit}</small>`:''}</div>
+      ${k.sub!==undefined?`<div class="delta">${k.sub}</div>`
+        :`<div class="delta">${k.dText} ${k.d?`<b class="${k.d.dir==='down'?'dn':'up'}">${arrow(k.d.dir)} ${k.d.txt}</b>`:''}</div>`}
+    </div>
+  </div>`).join('');
+}
+
+/* ---------- trend line ---------- */
+function renderTrend(){
+  const vals=YEARS.map(y=>{const r=agg(S.tambon,y);return isRate()?r.rate:r.A;});
+  const step=isRate()?10:(Math.max(...vals)>20?10:2);
+  const max=Math.max(step,Math.ceil(Math.max(...vals)*1.15/step)*step);
+  const W=680,H=290,pl=44,pr=24,pt=40,pb=34,iw=W-pl-pr,ih=H-pt-pb;
+  const x=i=>pl+i*iw/(vals.length-1), yv=v=>pt+ih-(v/max)*ih;
+  let grid='',ax='';
+  for(let g=0;g<=max;g+=step){const yy=yv(g);
+    grid+=`<line x1="${pl}" y1="${yy}" x2="${W-pr}" y2="${yy}" stroke="#e7ddc4"/>`;
+    ax+=`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="#8a8156" font-family="Prompt">${g}</text>`;}
+  const pts=vals.map((v,i)=>`${x(i)},${yv(v)}`).join(' ');
+  let dots='',labels='',xl='';
+  vals.forEach((v,i)=>{const sel=YEARS[i]===S.year;
+    dots+=`<circle cx="${x(i)}" cy="${yv(v)}" r="${sel?8:5}" fill="${sel?'#d9a520':'#fff'}" stroke="${sel?'#132250':'#d9a520'}" stroke-width="3"/>`;
+    labels+=`<text x="${x(i)}" y="${yv(v)-15}" text-anchor="middle" font-size="${sel?16:14}" font-weight="700" fill="#1a2a5a" font-family="Prompt">${isRate()?v.toFixed(2):v}</text>`;
+    xl+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="12.5" fill="${sel?'#132250':'#5b6580'}" font-weight="${sel?700:400}" font-family="Prompt">${YEARS[i]}</text>`;});
+  $('trendT').textContent=isRate()?'แนวโน้มอัตราการคลอดวัยรุ่น':'แนวโน้มจำนวนคลอดมีชีพวัยรุ่น';
+  $('trendSub').textContent=`${isRate()?'ต่อพันหญิงอายุ 15–19 ปี':'ราย'} · รายปีงบประมาณ · ${scopeTxt()}`;
+  $('lineChart').innerHTML=`<svg class="line" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+    <text x="${pl-8}" y="${pt-14}" text-anchor="end" font-size="12" fill="#8a8156" font-family="Prompt">${isRate()?'ต่อพัน':'ราย'}</text>
+    ${grid}${ax}<polyline points="${pts}" fill="none" stroke="#d9a520" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${dots}${labels}${xl}
+    <text x="${x(vals.length-1)}" y="${H+1}" text-anchor="middle" font-size="10.5" fill="#8a8156" font-family="Sarabun">${PARTIAL[LAST]?`(ถึง ${MONTHS[AVAIL-1]} ${short(AVAIL>=4?LAST:LAST-1)})`:""}</text></svg>`;
+}
+
+/* ---------- monthly bars ---------- */
+function renderMonth(){
+  const r=agg(S.tambon,S.year), avail=PARTIAL[S.year]||12;
+  const W=680,H=250,pl=32,pr=16,pt=28,pb=32,iw=W-pl-pr,ih=H-pt-pb;
+  const max=Math.max(...r.m,1), n=12, gap=iw/n, bw=gap*0.6;
+  let bars='';
+  r.m.forEach((v,i)=>{
+    const cx=pl+gap*i+gap/2, h=(v/max)*ih, yTop=pt+ih-h, ok=i<avail;
+    bars+= ok
+      ? (v>0?`<rect x="${cx-bw/2}" y="${yTop}" width="${bw}" height="${h}" rx="4" fill="url(#gg)"/>`
+            :`<rect x="${cx-bw/2}" y="${pt+ih-2}" width="${bw}" height="2" rx="1" fill="#d9a520"/>`)+
+        `<text x="${cx}" y="${yTop-6}" text-anchor="middle" font-size="12" font-weight="700" font-family="Prompt" fill="#1a2a5a">${v}</text>`
+      : `<rect x="${cx-bw/2}" y="${pt+ih-6}" width="${bw}" height="6" rx="3" fill="#e2d8bf"/>`;
+    bars+=`<text x="${cx}" y="${H-12}" text-anchor="middle" font-size="11.5" font-family="Prompt" fill="${ok?'#5b6580':'#b3ab8e'}">${MONTHS[i]}</text>`;
+  });
+  $('monthSub').textContent=`ปีงบ ${S.year} (${yrRange(S.year)}) · ${scopeTxt()} · รวม ${r.A} ราย`;
+  $('monthChart').innerHTML=`<svg class="barsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+    <defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b93a"/><stop offset="1" stop-color="#d9a520"/></linearGradient></defs>
+    <line x1="${pl}" y1="${pt+ih}" x2="${W-pr}" y2="${pt+ih}" stroke="#e0d6bd" stroke-width="1.5"/>
+    ${bars}
+    ${PARTIAL[S.year]?`<text x="${W-pr}" y="${pt-12}" text-anchor="end" font-size="10.5" font-family="Sarabun" fill="#b3ab8e">${MONTHS[AVAIL]}${AVAIL<11?"–ก.ย.":""} ยังไม่มีข้อมูล</text>`:''}</svg>`;
+}
+
+/* ---------- buckets (tile map + donut) ---------- */
+const BUCKETS={
+  rate:[{t:"0 – 5",c:"var(--m1)",lo:-1,hi:5,dark:false},{t:"5.01 – 10",c:"var(--m2)",lo:5,hi:10,dark:false},
+        {t:"10.01 – 15",c:"var(--m3)",lo:10,hi:15,dark:true},{t:"15.01 ขึ้นไป",c:"var(--m4)",lo:15,hi:1e9,dark:true}],
+  count:[{t:"0 ราย",c:"var(--m1)",lo:-1,hi:0,dark:false},{t:"1 ราย",c:"var(--m2)",lo:0,hi:1,dark:false},
+         {t:"2–3 ราย",c:"var(--m3)",lo:1,hi:3,dark:true},{t:"4 ราย ขึ้นไป",c:"var(--m4)",lo:3,hi:1e9,dark:true}],
+};
+const tambonVals=()=>TB.map(n=>{const r=agg(n,S.year);return {n,v:isRate()?r.rate:r.A};});
+const fmtV=v=>isRate()?v.toFixed(2):String(v);
+
+function renderMap(){
+  const B=BUCKETS[S.metric], bk=v=>B.find(b=>v>b.lo&&v<=b.hi), sel=S.tambon;
+  $('mapT').textContent=`${isRate()?'อัตราการคลอด':'จำนวนคลอดมีชีพ'}รายตำบล ปีงบ ${S.year}`;
+  $('mapSub').textContent=`${isRate()?'ต่อพันหญิงอายุ 15–19 ปี':'ราย'} · 13 ตำบล · คลิกตำบลเพื่อกรอง`;
+  $('tilemap').innerHTML=tambonVals().map(t=>{
+    const b=bk(t.v), on=sel===t.n, dim=sel!=="ทั้งหมด"&&!on;
+    return `<div class="tile${on?' on':''}" data-t="${t.n}" style="background:${b.c};opacity:${dim?.4:1}">
+      <div class="tn" style="color:${b.dark?'rgba(255,255,255,.9)':'#4a3a12'}">${t.n}</div>
+      <div class="tv" style="color:${b.dark?'#fff':'#3a2c08'}">${fmtV(t.v)}</div></div>`;}).join('');
+  $('legend').innerHTML=`<span style="font-size:12px;color:#5b6580;width:100%;margin-bottom:-3px">${isRate()?'ต่อพัน':'จำนวนคลอด'}</span>`+
+    B.map(b=>`<span class="lg"><span class="sw" style="background:${b.c}"></span>${b.t}</span>`).join('');
+  document.querySelectorAll('#tilemap .tile').forEach(el=>el.onclick=()=>{
+    S.tambon=S.tambon===el.dataset.t?"ทั้งหมด":el.dataset.t; $('fTambon').value=S.tambon; render();});
+}
+
+/* ---------- 5-year bars ---------- */
+function renderYr(){
+  const vals=YEARS.map(y=>agg(S.tambon,y).A), max=Math.max(...vals,1), t5=agg5(S.tambon);
+  $('yrBars').innerHTML=vals.map((v,i)=>{
+    const h=Math.round(v/max*90), cur=YEARS[i]===S.year;
+    return `<div class="yrcol ${cur?'cur':''}"><div class="yv">${v}</div><div class="yb" style="height:${Math.max(h,2)}px"></div><div class="yl">${YEARS[i]}</div></div>`;
+  }).join('');
+  $('yrSub').textContent=`ราย · ${scopeTxt()}${PARTIAL[LAST]?` · ${LAST} ถึง ${MONTHS[AVAIL-1]}`:''}`;
+  $('sum5').textContent=fmt(t5.A); $('nYrs').textContent=YEARS.length; $('avg5').textContent=t5.rate.toFixed(2);
+}
+
+/* ---------- donut ---------- */
+function donut(el,segs,centerHTML){
+  const r=54,cx=70,cy=70,C=2*Math.PI*r;let off=0,arcs='';
+  segs.forEach(s=>{const len=s.pct/100*C;
+    arcs+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`;off+=len;});
+  $(el).innerHTML=`<svg viewBox="0 0 140 140" style="width:100%;height:100%">${arcs}<circle cx="70" cy="70" r="34" fill="#faf6ec"/></svg>`+(centerHTML?`<div class="mid">${centerHTML}</div>`:'');
+}
+function renderDonut(){
+  const B=BUCKETS[S.metric], tv=tambonVals();
+  const counts=B.map(b=>tv.filter(t=>t.v>b.lo&&t.v<=b.hi).length), total=counts.reduce((a,b)=>a+b,0);
+  $('ageT').textContent=`จำนวนตำบลตามระดับ${isRate()?'อัตรา':'จำนวนคลอด'} ปี ${S.year}`;
+  donut('bucketDonut',B.map((b,i)=>({pct:counts[i]/total*100,color:b.c})),`${total}<small>ตำบล</small>`);
+  $('bucketLeg').innerHTML=B.map((b,i)=>`
+    <div class="li"><span class="dot" style="background:${b.c}"></span><span class="nm">${b.t}</span>
+      <b>${counts[i]} ตำบล</b><span class="pc">(${(counts[i]/total*100).toFixed(0)}%)</span></div>`).join('');
+}
+
+/* ---------- ranking ---------- */
+function rankList(el,items,unit){
+  const max=Math.max(...items.map(i=>i.v),1e-9);
+  $(el).innerHTML=items.map((t,i)=>`
+    <li class="${t.n===S.tambon?'sel':''}"><span class="rk">${i+1}</span><div class="rb">
+      <div class="rt"><span>${t.n}</span><span>${fmtV(t.v)} ${unit}</span></div>
+      <div class="track"><i style="width:${(t.v/max*100).toFixed(0)}%"></i></div></div></li>`).join('');
+}
+function renderRanks(){
+  const unit=isRate()?'ต่อพัน':'ราย';
+  const yr=tambonVals().sort((a,b)=>b.v-a.v);
+  const five=TB.map(n=>{const r=agg5(n);return {n,v:isRate()?r.rate:r.A};}).sort((a,b)=>b.v-a.v);
+  const pick=list=>{const top=list.slice(0,5);
+    if(S.tambon!=="ทั้งหมด"&&!top.some(t=>t.n===S.tambon)){const k=list.findIndex(t=>t.n===S.tambon);top.push({...list[k],rank:k+1});}
+    return top;};
+  $('topT').textContent=`ตำบล${isRate()?'อัตรา':'จำนวนคลอด'}สูงสุด ปีงบ ${S.year}`;
+  $('top5T').textContent=`ตำบล${isRate()?'อัตราเฉลี่ย':'จำนวนคลอดรวม'}สูงสุด สะสม ${YEARS.length} ปี`;
+  rankList('top2569',pick(yr),unit); rankList('top5yr',pick(five),unit);
+  // ลำดับจริงของตำบลที่เลือก (กรณีอยู่นอก 5 อันดับแรก)
+  ['top2569','top5yr'].forEach((id,j)=>{const list=j?five:yr;
+    document.querySelectorAll(`#${id} li`).forEach((li,i)=>{if(i>=5){const k=list.findIndex(t=>t.n===S.tambon)+1;li.querySelector('.rk').textContent=k;}});});
+}
+
+/* ---------- side note ---------- */
+function renderNote(){
+  $('sideNote').textContent=PARTIAL[S.year]
+    ?`ปีงบ ${S.year} มีข้อมูลถึง ${lastMonthTxt()} (${AVAIL} เดือน) ยังไม่ครบปีงบประมาณ การเทียบกับปีอื่นเป็นการเทียบเบื้องต้น`
+    :`ปีงบ ${S.year} ข้อมูลครบ 12 เดือน (ต.ค. ${Number(S.year)-1} – ก.ย. ${S.year}) · ตำบลที่ประชากรน้อย อัตราต่อพันจะแกว่งได้มากแม้คลอดเพียง 1–2 ราย`;
+}
+
+function render(){renderKpis();renderTrend();renderMonth();renderMap();renderYr();renderDonut();renderRanks();renderNote();}
+
+/* ---------- filters ---------- */
+function buildFilters(){
+  $('fYear').innerHTML=[...YEARS].reverse().map(y=>`<option value="${y}">${y}</option>`).join('');
+  $('fTambon').innerHTML=['ทั้งหมด',...TB].map(t=>`<option value="${t}">${t}</option>`).join('');
+  if(!TB.includes(S.tambon)) S.tambon='ทั้งหมด';
+  $('fYear').value=S.year; $('fTambon').value=S.tambon;
+  $('asofD').textContent=lastMonthTxt();
+  $('sheetLink').href=HDC_URL;
+  $('subYears').textContent=`${YEARS[0]}–${LAST}`;
+}
+function setStatus(ok,msg){const el=$('srcStatus');el.className='src '+(ok?'ok':'off');el.querySelector('span').textContent=msg;}
+async function load(){
+  setStatus(true,'กำลังดึงข้อมูลจาก HDC…');
+  const raw={order:FALLBACK.order,d:{}};
+  FALLBACK.order.forEach(t=>{raw.d[t]={}; Object.keys(FALLBACK.d[t]).forEach(y=>{if(Number(y)<LIVE_FROM) raw.d[t][y]=FALLBACK.d[t][y];});});
+  const years=[]; for(let y=LIVE_FROM;y<=curFY();y++) years.push(y);
+  const got=await Promise.allSettled(years.map(fetchYear));
+  let ok=0, fail=0, date='';
+  got.forEach((g,i)=>{const y=String(years[i]);
+    if(g.status==='fulfilled'&&g.value){ok++; if(g.value.date>date) date=g.value.date; FALLBACK.order.forEach(t=>raw.d[t][y]=g.value.d[t]);}
+    else{ if(g.status==='rejected'){fail++;console.warn('HDC',y,g.reason);}
+      if(FALLBACK.order.every(t=>FALLBACK.d[t][y])) FALLBACK.order.forEach(t=>raw.d[t][y]=FALLBACK.d[t][y]); }});
+  setData(raw);
+  if(ok&&!fail) setStatus(true,`ดึงจาก HDC แล้ว · HDC ประมวลผล ${thDate(date)}`);
+  else if(ok) setStatus(false,`ดึงจาก HDC ได้บางปี · ปีที่เหลือใช้ข้อมูลสำรองในไฟล์`);
+  else setStatus(false,'ยังเชื่อม HDC ไม่ได้ · ใช้ข้อมูลสำรองในไฟล์ (ณ 20 ธ.ค. 2569)');
+  buildFilters(); render();
+}
+$('fYear').onchange=e=>{S.year=e.target.value;render();};
+$('fTambon').onchange=e=>{S.tambon=e.target.value;render();};
+$('fMetric').onchange=e=>{S.metric=e.target.value;render();};
+$('fReload').onclick=load;
+$('fReset').onclick=()=>{S.year=LAST;S.tambon="ทั้งหมด";S.metric="rate";
+  $('fYear').value=S.year;$('fTambon').value=S.tambon;$('fMetric').value=S.metric;render();};
+load();
+
+</script>
+</body>
+</html>
