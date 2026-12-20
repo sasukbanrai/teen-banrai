@@ -280,7 +280,7 @@ svg.line,svg.barsvg{width:100%;height:auto;display:block;margin-top:6px}
       <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span id="geoT">แผนที่ระดับความเสี่ยงรายตำบล<small id="geoSub"></small></span></h3>
       <div class="geomap" id="geomap"><svg id="geoSvg"></svg><div class="tip" id="geoTip"></div></div>
       <div class="geolg" id="geoLg"></div>
-      <div class="geosrc">ขอบเขตตำบล: OpenGISData-Thailand (ข้อมูลกรมการปกครอง) · ชี้ที่ตำบลเพื่อดูตัวเลข · คลิกเพื่อกรอง</div>
+      <div class="geosrc">ไม่รวมปีงบที่ยังไม่ครบปี · ขอบเขตตำบล: OpenGISData-Thailand (ข้อมูลกรมการปกครอง) · ชี้ที่ตำบลเพื่อดูตัวเลข · คลิกเพื่อกรอง</div>
     </div>
 
     <div class="card map">
@@ -586,29 +586,36 @@ function geoPrep(){
   const areas=Object.values(shapes).map(s=>s.a).sort((a,b)=>b-a);
   GEOP={W,H,shapes,big:areas[1]};
 }
+const GEO_B={
+  rate:[{t:"ไม่เกิน 10",c:"var(--m1)",lo:-1,hi:10,dark:false},{t:"10.01 – 15",c:"var(--m2)",lo:10,hi:15,dark:false},
+        {t:"15.01 – 20",c:"var(--m3)",lo:15,hi:20,dark:true},{t:"มากกว่า 20",c:"var(--m4)",lo:20,hi:1e9,dark:true}],
+  count:[{t:"ไม่เกิน 9 ราย",c:"var(--m1)",lo:-1,hi:9,dark:false},{t:"10–14 ราย",c:"var(--m2)",lo:9,hi:14,dark:false},
+         {t:"15–19 ราย",c:"var(--m3)",lo:14,hi:19,dark:true},{t:"20 ราย ขึ้นไป",c:"var(--m4)",lo:19,hi:1e9,dark:true}]};
+function geoYears(){const full=YEARS.filter(y=>!PARTIAL[y]);return full.slice(-5);}
+function aggYears(t,ys){let A=0,B=0;ys.forEach(y=>{const r=agg(t,y);A+=r.A;B+=r.B;});return {A,B,rate:B?A/B*1000:0};}
 function renderGeo(){
   if(!GEOP) geoPrep();
-  const B=BUCKETS[S.metric], bk=v=>B.find(b=>v>b.lo&&v<=b.hi), sel=S.tambon, vals={};
-  tambonVals().forEach(t=>vals[t.n]=t.v);
+  const ys=geoYears(), yr=`${ys[0]}–${ys[ys.length-1]}`;
+  const B=GEO_B[S.metric], bk=v=>B.find(b=>v>b.lo&&v<=b.hi), sel=S.tambon, vals={}, R={};
+  TB.forEach(t=>{R[t]=aggYears(t,ys); vals[t]=isRate()?R[t].rate:R[t].A;});
   const svg=$('geoSvg'); svg.setAttribute('viewBox',`0 0 ${GEOP.W} ${GEOP.H}`);
   let p='',l='';
   Object.entries(GEOP.shapes).forEach(([t,s])=>{
     const v=vals[t]; if(v===undefined) return; const b=bk(v), dim=sel!=="ทั้งหมด"&&sel!==t;
     p+=`<path d="${s.d}" data-t="${t}" fill="${b.c}" class="${sel===t?'on':''}" style="opacity:${dim?.35:1}"/>`;
     if(s.a<GEOP.big) return;
-    const nm=t;
-    l+=`<text x="${s.c[0].toFixed(1)}" y="${s.c[1].toFixed(1)}" text-anchor="middle" class="${b.dark?'dk':''}" fill="#3a2c08"><tspan x="${s.c[0].toFixed(1)}">${nm}</tspan><tspan class="v" x="${s.c[0].toFixed(1)}" dy="22">${fmtV(v)}</tspan></text>`;
+    l+=`<text x="${s.c[0].toFixed(1)}" y="${s.c[1].toFixed(1)}" text-anchor="middle" class="${b.dark?'dk':''}" fill="#3a2c08"><tspan x="${s.c[0].toFixed(1)}">${t}</tspan><tspan class="v" x="${s.c[0].toFixed(1)}" dy="22">${isRate()?v.toFixed(2):v}</tspan></text>`;
   });
   svg.innerHTML=p+l;
-  $('geoT').firstChild.textContent=`แผนที่ระดับ${isRate()?'อัตราการคลอด':'จำนวนคลอด'}รายตำบล ปีงบ ${S.year}`;
-  $('geoSub').textContent=`สีเข้ม = ${isRate()?'อัตราต่อพันสูง':'จำนวนคลอดมาก'} · ${isRate()?'ต่อพันหญิงอายุ 15–19 ปี':'ราย'}`;
-  $('geoLg').innerHTML=B.map(b=>`<span class="lg"><span class="sw" style="background:${b.c}"></span>${b.t}</span>`).join('');
+  $('geoT').firstChild.textContent=`แผนที่ระดับ${isRate()?'อัตราการคลอด':'จำนวนคลอด'}รายตำบล สะสม ${ys.length} ปีงบ (${yr})`;
+  $('geoSub').textContent=isRate()?'สีเข้ม = อัตราต่อพันสูง · อัตราเฉลี่ย ต่อพันหญิงอายุ 15–19 ปี':'สีเข้ม = จำนวนคลอดมาก · จำนวนคลอดสะสม (ราย)';
+  $('geoLg').innerHTML=`<span style="width:100%;margin-bottom:-2px">${isRate()?'อัตราเฉลี่ยต่อพัน':'จำนวนคลอดสะสม'}</span>`+B.map(b=>`<span class="lg"><span class="sw" style="background:${b.c}"></span>${b.t}</span>`).join('');
   const tip=$('geoTip'), box=$('geomap');
   tip.style.opacity=0;
   svg.querySelectorAll('path').forEach(el=>{
-    const t=el.dataset.t, r=agg(t,S.year);
+    const t=el.dataset.t, r=R[t];
     el.onmousemove=e=>{const bb=box.getBoundingClientRect();tip.style.left=(e.clientX-bb.left)+'px';tip.style.top=(e.clientY-bb.top)+'px';
-      tip.innerHTML=`<b>ต.${t}</b> · ปีงบ ${S.year}<br>คลอด ${r.A} ราย · ${r.rate.toFixed(2)} ต่อพัน`;tip.style.opacity=1;};
+      tip.innerHTML=`<b>ต.${t}</b> · สะสม ปีงบ ${yr}<br>คลอด ${r.A} ราย · เฉลี่ย ${r.rate.toFixed(2)} ต่อพัน`;tip.style.opacity=1;};
     el.onmouseleave=()=>tip.style.opacity=0;
     el.onclick=()=>{S.tambon=S.tambon===t?"ทั้งหมด":t;$('fTambon').value=S.tambon;render();};
   });
