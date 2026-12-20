@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กินยาคุมกำเนิดให้ถูกวิธี · สสอ.บ้านไร่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#132250;--navy-2:#1b2f66;--navy-deep:#0d1838;
+  --gold:#d9a520;--gold-2:#e6b93a;--cream:#f7f2e6;--cream-card:#faf6ec;
+  --ink:#1a2a5a;--ink-soft:#5b6580;--green:#2e9e5b;--red:#c8483d;--grey:#c7cdd8;--line:#e7ddc4;
+  --m1:#f4e8c6;--m2:#e9cf88;--m3:#d3a23c;--m4:#b07d1c;
+  --shadow:0 6px 18px rgba(19,34,80,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;
+  background:linear-gradient(135deg,#e9eef7,#f3eee1);color:var(--ink);padding:18px;-webkit-font-smoothing:antialiased}
+.dash{max-width:1680px;margin:0 auto}
+h1,h2,h3,.num,.eyebrow{font-family:'Prompt','Noto Sans Thai',sans-serif}
+
+.header{position:relative;overflow:hidden;
+  background:radial-gradient(120% 180% at 100% 0%,rgba(217,165,32,.16),transparent 40%),linear-gradient(120deg,var(--navy-deep),var(--navy) 55%,var(--navy-2));
+  border-radius:20px;padding:22px 30px;color:#fff;display:flex;align-items:center;gap:22px;box-shadow:0 12px 30px rgba(13,24,56,.28)}
+.ribbon{position:absolute;right:-40px;top:-60px;width:340px;height:260px;transform:rotate(18deg);pointer-events:none}
+.ribbon span{position:absolute;right:0;height:22px;border-radius:20px;background:linear-gradient(90deg,transparent,var(--gold-2))}
+.ribbon span:nth-child(1){top:40px;width:300px;opacity:.9}
+.ribbon span:nth-child(2){top:74px;width:260px;height:12px;opacity:.55}
+.ribbon span:nth-child(3){top:98px;width:220px;height:8px;opacity:.35}
+.logo{flex:none;width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.logo svg{width:60px;height:60px}
+.titles{flex:1;min-width:0;z-index:1}
+.header h1{font-size:32px;font-weight:800;letter-spacing:.3px;line-height:1.15}
+.header .sub{margin-top:4px;color:#cdd6ee;font-size:14.5px}
+.asof{z-index:1;text-align:right;display:flex;align-items:center;gap:12px}
+.cal{width:46px;height:46px;border-radius:12px;border:2px solid var(--gold-2);display:grid;place-items:center;color:var(--gold-2)}
+.cal svg{width:26px;height:26px}
+.asof .lbl{font-size:13px;color:#cdd6ee}
+.asof .d{font-family:'Prompt';font-weight:700;font-size:19px;color:#fff}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}
+.kpi{background:var(--cream-card);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow);border:1px solid #efe7d2}
+.kpi.primary{background:linear-gradient(135deg,var(--navy),var(--navy-2));border:none;color:#fff}
+.kpi .ic{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fbe6b3,var(--gold));color:var(--navy)}
+.kpi.primary .ic{background:rgba(255,255,255,.1);color:var(--gold-2);box-shadow:inset 0 0 0 2px rgba(230,185,58,.5)}
+.kpi .ic svg{width:34px;height:34px}
+.kpi .body{min-width:0}
+.kpi .label{font-size:13.5px;font-weight:600;color:var(--ink)}
+.kpi.primary .label{color:#fff}
+.kpi .hint{font-size:11px;color:var(--ink-soft);line-height:1.25}
+.kpi.primary .hint{color:#b9c4e4}
+.kpi .num{font-size:33px;font-weight:800;line-height:1.05;margin-top:2px}
+.kpi .num small{font-size:15px;font-weight:600;color:var(--ink-soft);margin-left:4px}
+.kpi.primary .num small{color:#b9c4e4}
+.delta{margin-top:3px;font-size:12px;font-weight:600;color:var(--ink-soft);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.kpi.primary .delta{color:#b9c4e4}
+.delta b{color:var(--green);font-family:'Prompt';font-weight:700;display:inline-flex;align-items:center;gap:2px}
+.delta b.dn{color:var(--green)} .delta b.up{color:var(--red)}
+
+.grid{display:grid;gap:16px;
+  grid-template-columns:206px minmax(0,1.08fr) minmax(0,1.02fr) minmax(0,.92fr);
+  grid-template-areas:"side trend map age" "side serv map status" "side serv tgt risk" "learn learn learn learn";align-items:stretch}
+.card{background:var(--cream-card);border-radius:16px;box-shadow:var(--shadow);border:1px solid #efe7d2;padding:16px 18px}
+.card h3{font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:9px;line-height:1.2}
+.card h3 .ci{width:26px;height:26px;flex:none;color:var(--gold);display:grid;place-items:center}
+.card h3 .ci svg{width:24px;height:24px}
+.card h3 small{display:block;font-family:'Sarabun';font-weight:500;font-size:11.5px;color:var(--ink-soft)}
+
+.side{grid-area:side;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border:none}
+.side h3{color:#fff;margin-bottom:14px}
+.side h3 .ci{color:var(--gold-2)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;color:#c3cbe6;margin-bottom:5px;font-weight:600}
+.field select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-family:'Sarabun';font-size:14px;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23e6b93a' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+.field select option{color:#111}
+.reset{margin-top:8px;width:100%;padding:11px;border:none;border-radius:10px;cursor:pointer;background:linear-gradient(90deg,var(--gold),var(--gold-2));color:var(--navy);font-family:'Prompt';font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.reset:hover{filter:brightness(1.05)}
+.srcbox{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.src{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.4;color:#dfe5f5}
+.src i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px;background:#5fd38d;box-shadow:0 0 0 3px rgba(95,211,141,.2)}
+.src.off i{background:#f0a35e;box-shadow:0 0 0 3px rgba(240,163,94,.2)}
+.reload{padding:8px;border-radius:9px;border:1px solid rgba(230,185,58,.6);background:transparent;color:var(--gold-2);font-family:'Prompt';font-weight:600;font-size:12.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.reload:hover{background:rgba(230,185,58,.1)}
+.sheetlink{font-size:12px;color:#c3cbe6;text-align:center;text-decoration:underline}
+.side .note{margin-top:14px;font-size:11px;color:#aeb8dd;line-height:1.5;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+
+.trend{grid-area:trend}.serv{grid-area:serv}.map{grid-area:map}.tgt{grid-area:tgt}.age{grid-area:age}.status{grid-area:status}.risk{grid-area:risk}
+svg.line,svg.barsvg{width:100%;height:auto;display:block;margin-top:6px}
+
+/* tile map */
+.tilemap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tile{border-radius:11px;padding:9px 8px;text-align:center;border:1px solid rgba(0,0,0,.06);min-height:62px;display:flex;flex-direction:column;justify-content:center}
+.tile .tn{font-size:11px;font-weight:600;color:#3a2c08;line-height:1.15}
+.tile .tv{font-family:'Prompt';font-weight:800;font-size:16px;color:#2a2006;margin-top:2px}
+.tile.z0{grid-column:span 2}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:12px;color:var(--ink)}
+.legend .lg{display:flex;align-items:center;gap:6px}
+.legend .sw{width:16px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
+.mapnote{font-size:10.5px;color:var(--ink-soft);margin-top:6px}
+
+/* 5yr bars */
+.yrbars{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;height:120px;margin-top:12px}
+.yrcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1}
+.yrcol .yv{font-family:'Prompt';font-weight:700;font-size:14px;margin-bottom:3px;color:var(--navy)}
+.yrcol .yb{width:70%;max-width:38px;border-radius:7px 7px 0 0;background:var(--navy)}
+.yrcol.cur .yb{background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.yrcol.cur .yv{color:#c99418}
+.yrcol .yl{font-size:11.5px;color:var(--ink-soft);margin-top:5px}
+.tgtfoot{margin-top:8px;font-size:12px;color:var(--ink-soft);text-align:center}
+.tgtfoot b{font-family:'Prompt';color:var(--navy)}
+
+/* donut */
+.donut-row{display:flex;align-items:center;gap:16px;margin-top:8px}
+.donut{flex:none;width:130px;height:130px;position:relative}
+.donut .mid{position:absolute;inset:0;display:grid;place-items:center;font-family:'Prompt';font-weight:800;font-size:15px;color:var(--navy);text-align:center;line-height:1.05}
+.donut .mid small{display:block;font-family:'Sarabun';font-weight:500;font-size:10px;color:var(--ink-soft)}
+.leg{flex:1;display:flex;flex-direction:column;gap:8px}
+.leg .li{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.leg .dot{width:11px;height:11px;border-radius:3px;flex:none}
+.leg .li .nm{flex:1;color:var(--ink)}
+.leg .li b{font-family:'Prompt';color:var(--navy)}
+.leg .li .pc{color:var(--ink-soft);font-size:11.5px;margin-left:4px}
+
+/* ranking lists */
+.rank ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.rank li{display:flex;align-items:center;gap:10px}
+.rank .rk{flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--navy);font-family:'Prompt';font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.rank .rb{flex:1}
+.rank .rt{font-size:13px;color:var(--ink);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.rank .rt span:last-child{font-family:'Prompt';color:var(--ink-soft);font-weight:600;font-size:12px;white-space:nowrap}
+.rank .track{height:7px;border-radius:7px;background:#eadfc4;margin-top:4px;overflow:hidden}
+.rank li.sel .rt span:first-child{color:#b07d1c}
+.rank li.sel .rk{background:var(--navy);color:var(--gold-2)}
+.tile{cursor:pointer;transition:opacity .2s,transform .15s}.tile:hover{transform:translateY(-2px)}
+.tile.on{box-shadow:0 0 0 3px var(--navy);}
+.rank .track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:7px}
+
+.footer{margin-top:16px;border-radius:16px;color:#fff;padding:14px 26px;background:linear-gradient(120deg,var(--navy-deep),var(--navy) 60%,var(--navy-2));display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 20px rgba(13,24,56,.22)}
+.footer .msg{font-family:'Prompt';font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.footer .msg svg{color:var(--gold-2);width:22px;height:22px;flex:none}
+.footer .org{display:flex;align-items:center;gap:12px;font-family:'Prompt';font-weight:700;font-size:16px;white-space:nowrap}
+.learn{grid-area:learn}
+.learn .lgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.lcard{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.lcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.lcard .li{width:36px;height:36px;flex:none;border-radius:10px;background:var(--navy);color:var(--gold-2);display:grid;place-items:center}
+.lcard .li svg{width:20px;height:20px}
+.lcard b{display:block;font-family:'Prompt';font-size:14px;font-weight:600;line-height:1.3}
+.lcard span{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin-top:3px}
+.lcard em{display:block;font-style:normal;font-size:11px;color:#8a8156;margin-top:5px}
+.lcard.hot{background:var(--navy);border-color:var(--navy);color:#fff}
+.lcard.hot .li{background:var(--gold);color:var(--navy)}
+.lcard.hot span{color:#c3cbe6}.lcard.hot em{color:var(--gold-2)}
+.vrow{display:grid;grid-template-columns:repeat(2,minmax(0,230px)) minmax(0,1fr);gap:14px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);align-items:start}
+.vbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.vbox video{display:block;width:100%;aspect-ratio:9/16;border-radius:8px;background:#0d1838}
+.vbox .vl{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:12.5px}
+.vbox .vl b{font-family:'Prompt';font-weight:600;color:var(--navy)}
+.vbox .vl span{color:var(--ink-soft);font-size:11.5px}
+.vnote{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.vnote h4{font-family:'Prompt';font-size:15px;color:var(--navy);margin-bottom:4px}
+.vnote p{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px}
+.vnote ol{padding-left:20px;font-size:13.5px;line-height:1.65}
+.vnote ol li::marker{color:var(--gold);font-weight:700}
+.vnote .warn{margin-top:10px;font-size:12.5px;background:#fbf3dc;border-radius:8px;padding:8px 10px;color:#5a4710}
+.quiz{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qhead h4{font-family:'Prompt';font-size:15px;color:var(--navy)}
+.qhead p{font-size:12.5px;color:var(--ink-soft)}
+.qsteps{display:flex;gap:6px}
+.qsteps span{font-size:12px;padding:5px 10px;border-radius:99px;background:#efe7d2;color:var(--ink-soft);font-weight:600}
+.qsteps span.on{background:var(--navy);color:#fff}.qsteps span.done{background:#d9efe1;color:#1e6b3e}
+.qbody{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qlist{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;counter-reset:q}
+.qlist li{counter-increment:q;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f1ead8}
+.qlist li::before{content:counter(q);flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 12px 'Prompt';display:grid;place-items:center;margin-top:1px}
+.qlist .qt{flex:1;font-size:13.5px;line-height:1.5}
+.qlist .qx{display:block;font-size:12px;margin-top:4px;color:var(--ink-soft)}
+.qlist .qx.ok{color:#1e6b3e}.qlist .qx.ng{color:var(--red)}
+.qbtn{display:flex;gap:6px;flex:none}
+.qbtn button{font:600 13px 'Sarabun';border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.qbtn button.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.qbtn button:disabled{cursor:default}
+.qbtn button.right{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.qbtn button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.qact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.qact .msg{font-size:13px;color:var(--ink-soft)}
+.qgo{font:700 14px 'Prompt';border:none;border-radius:10px;padding:10px 18px;background:var(--gold);color:var(--navy);cursor:pointer}
+.qgo.alt{background:#efe7d2}
+.qgo:disabled{opacity:.5;cursor:default}
+.qscore{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.qscore div{flex:1;min-width:140px;background:var(--cream-card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.qscore small{display:block;font-size:12px;color:var(--ink-soft)}
+.qscore b{font:800 26px 'Prompt';color:var(--navy)}
+.qscore .up b{color:#1e6b3e}
+.footer .org svg{width:34px;height:34px;color:var(--gold-2)}
+
+@media (max-width:1200px){
+  .grid{grid-template-columns:1fr 1fr;grid-template-areas:"side side" "trend trend" "serv serv" "map map" "tgt tgt" "age status" "risk risk" "learn learn"}
+  .learn .lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vrow{grid-template-columns:repeat(2,minmax(0,1fr))}.vnote{grid-column:1/-1}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  body{padding:10px}
+  .header{flex-direction:column;text-align:center;gap:12px}.asof{text-align:center}
+  .kpis,.grid{grid-template-columns:1fr;grid-template-areas:none}.grid>*{grid-area:auto!important}
+  .tilemap{grid-template-columns:repeat(2,1fr)}.learn .lgrid{grid-template-columns:1fr}.qlist{grid-template-columns:1fr}.qlist li{flex-wrap:wrap}.qlist .qt{flex:1 1 calc(100% - 34px)}.qbtn{margin-left:34px}.qbtn button{padding:7px 22px}.qscore div{min-width:0;padding:8px 10px}.qscore b{font-size:21px}.footer{flex-direction:column;text-align:center}
+}
+.back{margin-left:auto;font:600 14px 'Prompt';color:var(--navy);background:var(--gold);padding:10px 16px;border-radius:10px;text-decoration:none;white-space:nowrap;position:relative;z-index:1}
+.page{display:grid;gap:16px;margin:16px 0}
+.page .learn{grid-area:auto}
+.page .vrow{margin-top:0;padding-top:0;border-top:none}
+.page .quiz{margin-top:0;padding-top:0;border-top:none}
+@media (max-width:720px){.back{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="dash">
+  <header class="header">
+    <div class="ribbon"><span></span><span></span><span></span></div>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#0e6b3d"/>
+        <path d="M32 14c-6 0-9 4-9 9 0 3 2 6 5 8-4 2-7 6-7 11 0 1 1 2 2 2h18c1 0 2-1 2-2 0-5-3-9-7-11 3-2 5-5 5-8 0-5-3-9-9-9z" fill="#fff"/>
+        <path d="M32 20v20M25 30h14" stroke="#0e6b3d" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="titles">
+      <h1>กินยาคุมกำเนิดให้ถูกวิธี</h1>
+      <div class="sub">คลิปความรู้ 2 ภาษา ไทย–กะเหรี่ยงโปว์ และแบบประเมินความรู้ก่อน–หลังดูคลิป · สสอ.บ้านไร่</div>
+    </div>
+    <a class="back" href="./">← กลับแดชบอร์ด</a>
+  </header>
+
+  <div class="page">
+    <div class="card learn">
+      <h3><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><span>คลิปความรู้<small>เลือกภาษาที่ต้องการ ทำแบบประเมินก่อนดูคลิปด้านล่างก่อนก็ได้</small></span></h3>
+      <div class="vrow">
+        <div class="vbox"><video controls preload="metadata" playsinline poster="video/pill-th.jpg"><source src="video/pill-th.mp4" type="video/mp4"></video>
+          <div class="vl"><b>ภาษาไทย</b><span>30 วินาที</span></div></div>
+        <div class="vbox"><video controls preload="metadata" playsinline poster="video/pill-karen.jpg"><source src="video/pill-karen.mp4" type="video/mp4"></video>
+          <div class="vl"><b>ภาษากะเหรี่ยงโปว์</b><span>1 นาที 10 วินาที</span></div></div>
+        <div class="vnote">
+          <h4>คลิปความรู้: กินยาคุมกำเนิดให้ถูกวิธี</h4>
+          <p>สื่อ 2 ภาษาของ สสอ.บ้านไร่ เรื่องยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวม</p>
+          <ol>
+            <li>เริ่มเม็ดแรกในวันแรกที่ประจำเดือนมา ถ้าเริ่มวันอื่น ให้ใช้ถุงยางร่วม 7 วันแรก</li>
+            <li>กินวันละ 1 เม็ด เวลาเดิมทุกวัน</li>
+            <li>แผง 28 เม็ด กินต่อเนื่องไม่ต้องหยุด · แผง 21 เม็ด กินครบแล้วพัก 7 วันจึงเริ่มแผงใหม่</li>
+            <li>ลืม 1 เม็ด กินทันทีที่นึกได้ (วันนั้นอาจกิน 2 เม็ด)</li>
+            <li>ลืม 2 เม็ดขึ้นไป ใช้ถุงยางร่วม 7 วัน และปรึกษาเภสัชกร</li>
+          </ol>
+          <div class="warn">ยาคุมไม่ป้องกันโรคติดต่อทางเพศสัมพันธ์ ใช้ถุงยางอนามัยด้วย และปรึกษาเภสัชกรหรือเจ้าหน้าที่ รพ.สต. ก่อนเริ่มใช้</div>
+        </div>
+      </div>
+    </div>
+    <div class="card learn">
+      <div class="quiz" id="quiz">
+        <div class="qhead">
+          <div><h4>แบบประเมินความรู้ ก่อน–หลังดูคลิป</h4><p>คำถามถูก/ผิด 10 ข้อ จากเนื้อหาในคลิป ทำก่อนดูคลิป 1 ครั้ง ดูคลิป แล้วทำอีกครั้งเพื่อเทียบคะแนน</p></div>
+          <div class="qsteps"><span id="qs1">1 ก่อนดูคลิป</span><span id="qs2">2 ดูคลิป</span><span id="qs3">3 หลังดูคลิป</span></div>
+        </div>
+        <div class="qbody" id="qbody"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8 12l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ใช้ข้อมูลนำการตัดสินใจ · ขับเคลื่อนงานเชิงรุก · ลดการคลอดในวัยรุ่น · สร้างอนาคตที่ดีกว่าให้เยาวชนบ้านไร่</div>
+    <div class="org"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14 19c0-2.4 1-4 3-4.6" stroke-linecap="round"/></svg>สำนักงานสาธารณสุขอำเภอบ้านไร่</div>
+  </footer>
+</div>
+<script>
+/* ---------- แบบประเมินความรู้ก่อน–หลังดูคลิป ---------- */
+(function(){
+const Q=[
+ {t:"ควรเริ่มกินยาคุมเม็ดแรกในวันแรกที่ประจำเดือนมา",a:true,x:"เริ่มเม็ดแรกในวันแรกของประจำเดือน"},
+ {t:"ถ้าเริ่มกินยาคุมวันอื่นที่ไม่ใช่วันแรกของประจำเดือน ก็ป้องกันได้ทันทีโดยไม่ต้องใช้วิธีอื่นร่วม",a:false,x:"ถ้าเริ่มวันอื่น ให้ใช้ถุงยางอนามัยร่วมใน 7 วันแรก"},
+ {t:"ยาคุมควรกินวันละ 1 เม็ด ในเวลาเดียวกันทุกวัน",a:true,x:"กินวันละ 1 เม็ด เวลาเดิมทุกวัน"},
+ {t:"กินยาคุมไม่ตรงเวลาบ้างไม่เป็นไร ไม่มีผลต่อการป้องกันการตั้งครรภ์",a:false,x:"กินไม่ตรงเวลาเสี่ยงท้องได้"},
+ {t:"ยาคุมแผง 28 เม็ด เมื่อกินหมดแผงต้องหยุด 7 วันก่อนเริ่มแผงใหม่",a:false,x:"แผง 28 เม็ด หมดแผงแล้วเริ่มแผงใหม่ทันที กินต่อเนื่อง"},
+ {t:"ยาคุมแผง 21 เม็ด กินครบแผงแล้วพัก 7 วัน จึงเริ่มแผงใหม่",a:true,x:"แผง 21 เม็ด กินครบแล้วพัก 7 วัน แล้วเริ่มแผงใหม่"},
+ {t:"ลืมกินยาคุม 1 เม็ด ให้กินทันทีที่นึกได้ แม้วันนั้นจะต้องกิน 2 เม็ด",a:true,x:"ลืม 1 เม็ด กินทันทีที่นึกได้ วันนั้นอาจกิน 2 เม็ด"},
+ {t:"ลืมกินยาคุมตั้งแต่ 2 เม็ดขึ้นไป กินต่อตามปกติได้เลย ไม่ต้องป้องกันเพิ่ม",a:false,x:"ลืม 2 เม็ดขึ้นไป ใช้ถุงยางร่วม 7 วัน และปรึกษาเภสัชกร"},
+ {t:"ยาคุมกำเนิดช่วยป้องกันโรคติดต่อทางเพศสัมพันธ์ได้",a:false,x:"ยาคุมไม่ป้องกันโรค ต้องใช้ถุงยางอนามัยด้วย"},
+ {t:"ก่อนเริ่มกินยาคุม ควรปรึกษาเภสัชกรหรือเจ้าหน้าที่สาธารณสุข",a:true,x:"ปรึกษาเภสัชกรก่อนเริ่มใช้"}
+];
+const KEY="banrai_pill_quiz_v1";
+let st={step:1,pre:null,post:null,ans:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.step) st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const body=document.getElementById('qbody');
+const score=a=>Q.reduce((s,q,i)=>s+(a[i]===q.a?1:0),0);
+function steps(){[1,2,3].forEach(n=>{const el=document.getElementById('qs'+n);el.className=st.step===n?'on':(st.step>n||st.step===4?'done':'');});}
+function form(phase){
+  const done=Object.keys(st.ans).length;
+  body.innerHTML=`<ol class="qlist">${Q.map((q,i)=>`<li><div class="qt">${q.t}</div><div class="qbtn">
+    <button data-i="${i}" data-v="1" class="${st.ans[i]===true?'sel':''}">ถูก</button><button data-i="${i}" data-v="0" class="${st.ans[i]===false?'sel':''}">ผิด</button></div></li>`).join('')}</ol>
+    <div class="qact"><span class="msg">ตอบแล้ว ${done}/${Q.length} ข้อ${phase==='pre'?' · ยังไม่เฉลยจนกว่าจะทำหลังดูคลิป':''}</span>
+    <button class="qgo" id="qsend" ${done<Q.length?'disabled':''}>${phase==='pre'?'ส่งคำตอบ แล้วไปดูคลิป':'ส่งคำตอบ ดูผลเทียบ'}</button></div>`;
+  body.querySelectorAll('.qbtn button').forEach(b=>b.onclick=()=>{st.ans[b.dataset.i]=b.dataset.v==='1';save();form(phase);});
+  document.getElementById('qsend').onclick=()=>{
+    if(phase==='pre'){st.pre=score(st.ans);st.ans={};st.step=2;}
+    else{st.post=score(st.ans);st.postAns=st.ans;st.ans={};st.step=4;}
+    save();render();};
+}
+function watch(){
+  body.innerHTML=`<div class="qscore"><div><small>คะแนนก่อนดูคลิป</small><b>${st.pre}/${Q.length}</b></div></div>
+    <div class="qact" style="margin-top:0"><span class="msg">ดูคลิปด้านบนให้จบ (ภาษาไทยหรือภาษากะเหรี่ยงโปว์ก็ได้) แล้วกดปุ่มเพื่อทำแบบทดสอบหลังดูคลิป</span>
+    <button class="qgo" id="qnext">ดูคลิปแล้ว ทำแบบทดสอบหลังดู</button></div>`;
+  document.getElementById('qnext').onclick=()=>{st.step=3;save();render();};
+}
+function result(){
+  const a=st.postAns||{}, d=st.post-st.pre;
+  body.innerHTML=`<div class="qscore"><div><small>ก่อนดูคลิป</small><b>${st.pre}/${Q.length}</b></div>
+    <div class="${d>0?'up':''}"><small>หลังดูคลิป</small><b>${st.post}/${Q.length}</b></div>
+    <div><small>เปลี่ยนแปลง</small><b>${d>0?'+':''}${d} ข้อ</b></div></div>
+    <ol class="qlist">${Q.map((q,i)=>{const ok=a[i]===q.a;return `<li><div class="qt">${q.t}<span class="qx ${ok?'ok':'ng'}">${ok?'✓ ตอบถูก':'✗ ตอบผิด'} · เฉลย: ${q.a?'ถูก':'ผิด'} — ${q.x}</span></div><div class="qbtn">
+      <button disabled class="${a[i]===true?(ok?'right':'wrong'):''}">ถูก</button><button disabled class="${a[i]===false?(ok?'right':'wrong'):''}">ผิด</button></div></li>`;}).join('')}</ol>
+    <div class="qact"><span class="msg">${st.post===Q.length?'ตอบถูกครบทุกข้อ':'ทบทวนข้อที่ตอบผิดจากเฉลยด้านบน หรือดูคลิปอีกครั้ง'}</span>
+    <button class="qgo alt" id="qreset">เริ่มทำใหม่</button></div>`;
+  document.getElementById('qreset').onclick=()=>{st={step:1,pre:null,post:null,ans:{}};save();render();};
+}
+function render(){steps(); if(st.step===1) form('pre'); else if(st.step===2) watch(); else if(st.step===3) form('post'); else result();}
+render();
+})();
+</script>
+</body>
+</html>
